@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Racing Zone - Online Games</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  background: #111827;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #1e3a8a, #111827);
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #cbd5e1;
+  font-size: 18px;
+}
+
+button {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #0369a1;
+}
+
+.games {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.games h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.game-card {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  max-width: 500px;
+  margin: auto;
+}
+
+.car {
+  font-size: 80px;
+  margin: 15px;
+}
+
+.game-card h3 {
+  font-size: 25px;
+}
+
+.game-card p {
+  color: #cbd5e1;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+  background: #111827;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  header {
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🏎️ RACING ZONE</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#games">Games</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to Racing Zone!</h1>
+
+  <p>
+    Play exciting racing games directly
+    in your browser.
+  </p>
+
+  <button onclick="location.href='racing.html'">
+    PLAY NOW
+  </button>
+</section>
+
+<section class="games" id="games">
+  <h2>Our Games</h2>
+
+  <div class="game-card">
+    <div class="car">🏎️</div>
+
+    <h3>My Racing Game</h3>
+
+    <p>
+      Dodge traffic, drive your car
+      and beat your high score!
+    </p>
+
+    <button onclick="location.href='racing.html'">
+      Play Game
+    </button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Racing Zone | All Rights Reserved
+</footer>
+
+</body>
+</html>
