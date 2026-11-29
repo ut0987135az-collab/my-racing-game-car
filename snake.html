@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Game</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  .game {
+    width: min(94vw, 440px);
+    padding: 15px;
+  }
+
+  h1 { color: #65f28e; }
+
+  #score {
+    font-size: 20px;
+    margin: 12px;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #07111c;
+    border: 3px solid #65f28e;
+    border-radius: 10px;
+  }
+
+  button {
+    background: #65f28e;
+    color: #102018;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin: 5px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, 62px);
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .controls button {
+    margin: 0;
+    padding: 12px 0;
+  }
+
+  .empty { visibility: hidden; }
+
+  #message {
+    min-height: 24px;
+    color: #ffd166;
+  }
+</style>
+</head>
+
+<body>
+<div class="game">
+  <h1>🐍 Snake Game</h1>
+  <div id="score">स्कोर: 0</div>
+
+  <canvas id="board" width="400" height="400"></canvas>
+
+  <p id="message">Arrow Keys से खेलो</p>
+  <button onclick="startGame()">नया गेम / Restart</button>
+
+  <div class="controls">
+    <button class="empty"> </button>
+    <button onclick="changeDirection(0,-1)">⬆️</button>
+    <button class="empty"> </button>
+
+    <button onclick="changeDirection(-1,0)">⬅️</button>
+    <button onclick="changeDirection(0,1)">⬇️</button>
+    <button onclick="changeDirection(1,0)">➡️</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+const scoreText = document.getElementById("score");
+const message = document.getElementById("message");
+
+const cell = 20;
+const cells = canvas.width / cell;
+
+let snake, food, direction, nextDirection;
+let score, timer, running;
+
+function randomFood() {
+  let point;
+
+  do {
+    point = {
+      x: Math.floor(Math.random() * cells),
+      y: Math.floor(Math.random() * cells)
+    };
+  } while (snake.some(part => part.x === point.x && part.y === point.y));
+
+  return point;
+}
+
+function startGame() {
+  clearInterval(timer);
+
+  snake = [
+    {x: 10, y: 10},
+    {x: 9, y: 10},
+    {x: 8, y: 10}
+  ];
+
+  direction = {x: 1, y: 0};
+  nextDirection = {x: 1, y: 0};
+  score = 0;
+  running = true;
+  food = randomFood();
+
+  scoreText.textContent = "स्कोर: 0";
+  message.textContent = "Arrow Keys से खेलो";
+
+  draw();
+  timer = setInterval(update, 120);
+}
+
+function changeDirection(x, y) {
+  // साँप को सीधे उल्टी दिशा में मुड़ने से रोकता है
+  if (x === -direction.x && y === -direction.y) return;
+  nextDirection = {x, y};
+}
+
+function update() {
+  if (!running) return;
+
+  direction = nextDirection;
+
+  const head = {
+    x: snake[0].x + direction.x,
+    y: snake[0].y + direction.y
+  };
+
+  const hitWall =
+    head.x < 0 || head.y < 0 ||
+    head.x >= cells || head.y >= cells;
+
+  const eating = head.x === food.x && head.y === food.y;
+  const body = eating ? snake : snake.slice(0, -1);
+  const hitSelf = body.some(part => part.x === head.x && part.y === head.y);
+
+  if (hitWall || hitSelf) {
+    running = false;
+    clearInterval(timer);
+    message.textContent = "गेम खत्म! Restart दबाकर फिर खेलो।";
+    draw();
+    return;
+  }
+
+  snake.unshift(head);
+
+  if (eating) {
+    score += 10;
+    scoreText.textContent = "स्कोर: " + score;
+    food = randomFood();
+  } else {
+    snake.pop();
+  }
+
+  draw();
+}
+
+function draw() {
+  ctx.fillStyle = "#07111c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // ग्रिड
+  ctx.strokeStyle = "#142536";
+
+  for (let i = 0; i <= cells; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * cell, 0);
+    ctx.lineTo(i * cell, canvas.height);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, i * cell);
+    ctx.lineTo(canvas.width, i * cell);
+    ctx.stroke();
+  }
+
+  // खाना
+  ctx.fillStyle = "#ff5c6c";
+  ctx.fillRect(
+    food.x * cell + 2,
+    food.y * cell + 2,
+    cell - 4,
+    cell - 4
+  );
+
+  // साँप
+  snake.forEach((part, index) => {
+    ctx.fillStyle = index === 0 ? "#a5ffb8" : "#35cf70";
+    ctx.fillRect(
+      part.x * cell + 1,
+      part.y * cell + 1,
+      cell - 2,
+      cell - 2
+    );
+  });
+}
+
+document.addEventListener("keydown", event => {
+  const keys = {
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0]
+  };
+
+  if (keys[event.key]) {
+    event.preventDefault();
+    changeDirection(...keys[event.key]);
+  }
+});
+
+startGame();
+</script>
+</body>
+</html>
